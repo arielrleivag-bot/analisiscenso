@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tablero Censo 2022 · Argentina y Catamarca</title>
+<meta name="description" content="Tableros y gráficos interactivos con datos del Censo Nacional 2022 (INDEC)." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Segoe UI, sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3EC22%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">C22</div>
+      <div class="brand-text">
+        <strong>Censo 2022</strong>
+        <span>Argentina · Catamarca</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio" class="nav-link active"><span>01</span>Números clave</a>
+      <a href="#provincias" class="nav-link"><span>02</span>Provincias</a>
+      <a href="#cocina" class="nav-link"><span>03</span>Cocina</a>
+      <a href="#servicios" class="nav-link"><span>04</span>Servicios</a>
+      <a href="#catamarca" class="nav-link"><span>05</span>Catamarca vs. país</a>
+      <a href="#densidad" class="nav-link"><span>06</span>Densidad e internet</a>
+      <a href="#censos" class="nav-link"><span>07</span>Censos 1869–2022</a>
+      <a href="#mayores" class="nav-link"><span>08</span>Mayores de 65</a>
+      <a href="#salud" class="nav-link"><span>09</span>Salud y sexo</a>
+      <a href="#educacion" class="nav-link"><span>10</span>Educación</a>
+      <a href="#niveles" class="nav-link"><span>11</span>Nivel educativo</a>
+      <a href="#edades" class="nav-link"><span>12</span>Edades</a>
+      <a href="#deptos" class="nav-link"><span>13</span>Deptos. de Catamarca</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      Fuente: INDEC<br />Censo Nacional de Población,<br />Hogares y Viviendas 2022.
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Tablero interactivo</p>
+        <h1>Censo 2022: la Argentina en datos</h1>
+        <p class="lead">Población, hogares, viviendas, servicios, educación y salud a partir de los
+          resultados definitivos del INDEC, con foco en Catamarca.</p>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><span>45,9 M</span><small>habitantes en el país</small></div>
+        <div class="hero-badge"><span>429.562</span><small>habitantes en Catamarca</small></div>
+      </div>
+    </header>
+
+    <!-- ---------- 01 NÚMEROS CLAVE ---------- -->
+    <section id="inicio" class="section">
+      <div class="section-head">
+        <h2><span class="num">01</span> Números clave</h2>
+        <p>Indicadores generales del país y de Catamarca. Los porcentajes se calculan sobre el total de hogares.</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"><!-- generado por JS --></div>
+
+      <div class="grid two">
+        <div class="card gauge-card">
+          <div class="card-head"><h3>Hogares con internet</h3><span class="tag cat">Catamarca</span></div>
+          <div class="gauge-wrap">
+            <canvas id="gaugeInternet"></canvas>
+            <div class="gauge-center"><strong>63,7%</strong><small>de los hogares</small></div>
+          </div>
+          <p class="card-note">En el país el valor es 76,5%. La brecha con Catamarca es de 12,8 puntos.</p>
+        </div>
+
+        <div class="card gauge-card">
+          <div class="card-head"><h3>Hogares con agua de red</h3><span class="tag cat">Catamarca</span></div>
+          <div class="gauge-wrap">
+            <canvas id="gaugeAgua"></canvas>
+            <div class="gauge-center"><strong>93,8%</strong><small>de los hogares</small></div>
+          </div>
+          <p class="card-note">Catamarca supera al promedio nacional (85%) en 8,8 puntos.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Hogares con servicios: Argentina vs. Catamarca</h3></div>
+        <div id="barrasServicios" class="progress-list"><!-- generado por JS --></div>
+      </div>
+    </section>
+
+    <!-- ---------- 02 PROVINCIAS ---------- -->
+    <section id="provincias" class="section">
+      <div class="section-head">
+        <h2><span class="num">02</span> Provincias</h2>
+        <p>Población, crecimiento, superficie y densidad de las 24 jurisdicciones.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Población 2022</h3><span class="hint">habitantes</span></div>
+          <div class="chart tall"><canvas id="chProvPoblacion"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Crecimiento 2010–2022</h3><span class="hint">variación %</span></div>
+          <div class="chart tall"><canvas id="chProvCrecimiento"></canvas></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Superficie, densidad y población</h3>
+          <span class="hint">burbuja = población · ejes logarítmicos</span></div>
+        <div class="chart xl"><canvas id="chProvBubble"></canvas></div>
+        <p class="card-note">Cada burbuja es una provincia. El eje X es la superficie (km²) y el eje Y la densidad
+          (hab/km²), ambos en escala logarítmica. El tamaño representa la población. Catamarca aparece resaltada.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Tabla de datos por provincia</h3></div>
+        <div class="table-wrap"><table class="data-table" id="tableProvincias"></table></div>
+      </div>
+    </section>
+
+    <!-- ---------- 03 COCINA ---------- -->
+    <section id="cocina" class="section">
+      <div class="section-head">
+        <h2><span class="num">03</span> ¿Con qué cocinan los hogares?</h2>
+        <p>Combustible usado principalmente para cocinar, por provincia (2022).</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Composición por provincia</h3><span class="hint">100% apilado</span></div>
+          <div class="chart tall"><canvas id="chCocinaStack"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Total del país</h3><span class="hint">suma de provincias</span></div>
+          <div class="chart"><canvas id="chCocinaDona"></canvas></div>
+          <p class="card-note">El gas en garrafa y el gas de red concentran la mayor parte de los hogares del país.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 04 SERVICIOS ---------- -->
+    <section id="servicios" class="section">
+      <div class="section-head">
+        <h2><span class="num">04</span> Servicios en el hogar</h2>
+        <p>Porcentaje de hogares con cada servicio, por provincia. Más oscuro = mayor cobertura.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Mapa de calor de cobertura</h3>
+          <div class="heat-legend"><span>0%</span><i></i><span>100%</span></div></div>
+        <div class="heat-wrap"><div id="heatmap"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------- 05 CATAMARCA VS PAÍS ---------- -->
+    <section id="catamarca" class="section">
+      <div class="section-head">
+        <h2><span class="num">05</span> Catamarca vs. país</h2>
+        <p>Indicadores de hogares (y salud) comparados con el total nacional.</p>
+      </div>
+      <div class="grid two wide-left">
+        <div class="card"><div class="card-head"><h3>Perfil comparado</h3><span class="hint">% de hogares</span></div>
+          <div class="chart xl"><canvas id="chRadar"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Brechas</h3><span class="hint">Argentina vs. Catamarca</span></div>
+          <div class="chart xl"><canvas id="chCatBarras"></canvas></div>
+          <p class="card-note">La mayor ventaja de Catamarca es el agua de red; las mayores brechas están en gas de red,
+            internet y computadora.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 06 DENSIDAD E INTERNET ---------- -->
+    <section id="densidad" class="section">
+      <div class="section-head">
+        <h2><span class="num">06</span> Densidad e internet</h2>
+        <p>¿Los territorios más densos tienen más hogares conectados?</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Densidad (hab/km²) vs. hogares con internet (%)</h3>
+          <button class="btn" id="btnCaba" data-caba="0">Incluir CABA</button>
+        </div>
+        <div class="chart xl"><canvas id="chScatter"></canvas></div>
+        <p class="card-note">Eje X en escala logarítmica por la enorme diferencia de densidad de la Ciudad de Buenos Aires.
+          Por defecto se excluye CABA para apreciar mejor al resto de las provincias.</p>
+      </div>
+    </section>
+
+    <!-- ---------- 07 CENSOS ---------- -->
+    <section id="censos" class="section">
+      <div class="section-head">
+        <h2><span class="num">07</span> Censos 1869–2022</h2>
+        <p>Evolución de la población total del país a través de los censos nacionales.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Población total</h3><span class="hint">línea</span></div>
+          <div class="chart"><canvas id="chCensosLinea"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Población total</h3><span class="hint">área</span></div>
+          <div class="chart"><canvas id="chCensosArea"></canvas></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Crecimiento intercensal</h3><span class="hint">variación % entre censos</span></div>
+        <div class="chart"><canvas id="chCensosVar"></canvas></div></div>
+    </section>
+
+    <!-- ---------- 08 MAYORES DE 65 ---------- -->
+    <section id="mayores" class="section">
+      <div class="section-head">
+        <h2><span class="num">08</span> Población de 65 años y más</h2>
+        <p>Peso relativo de los adultos mayores, Argentina y Catamarca (1970–2022).</p>
+      </div>
+      <div class="card"><div class="card-head"><h3>Evolución del envejecimiento</h3><span class="hint">% de la población</span></div>
+        <div class="chart"><canvas id="chMayores"></canvas></div>
+        <p class="card-note">En 2022 el 11,8% de la población del país tenía 65 años o más; en Catamarca, el 10,1%.</p>
+      </div>
+    </section>
+
+    <!-- ---------- 09 SALUD Y SEXO ---------- -->
+    <section id="salud" class="section">
+      <div class="section-head">
+        <h2><span class="num">09</span> Salud y sexo</h2>
+        <p>Cobertura de salud y composición por sexo registrado al nacer.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Cobertura de salud</h3><span class="tag arg">Argentina</span></div>
+          <div class="chart"><canvas id="chSaludAr"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Cobertura de salud</h3><span class="tag cat">Catamarca</span></div>
+          <div class="chart"><canvas id="chSaludCat"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Sexo registrado al nacer</h3><span class="tag arg">Argentina</span></div>
+          <div class="chart"><canvas id="chSexoAr"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Sexo registrado al nacer</h3><span class="tag cat">Catamarca</span></div>
+          <div class="chart"><canvas id="chSexoCat"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- ---------- 10 EDUCACIÓN ---------- -->
+    <section id="educacion" class="section">
+      <div class="section-head">
+        <h2><span class="num">10</span> Educación</h2>
+        <p>Hasta dónde llegó la población de 5 años y más que ya no asiste. Total del país.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Embudo educativo</h3><span class="hint">personas</span></div>
+          <div class="funnel" id="funnelEducacion"><!-- generado por JS --></div>
+          <p class="card-note">Cada etapa incluye a quienes completaron ese nivel y a quienes alcanzaron uno superior.</p>
+        </div>
+        <div class="card"><div class="card-head"><h3>Retención por etapa</h3></div>
+          <div class="table-wrap"><table class="data-table" id="tableEducacion"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 11 NIVEL EDUCATIVO ---------- -->
+    <section id="niveles" class="section">
+      <div class="section-head">
+        <h2><span class="num">11</span> Nivel educativo alcanzado</h2>
+        <p>Máximo nivel educativo, completo e incompleto. Total del país.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Completo vs. incompleto</h3><span class="hint">personas</span></div>
+          <div class="chart"><canvas id="chNiveles"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Tabla de datos</h3></div>
+          <div class="table-wrap"><table class="data-table" id="tableNiveles"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 12 EDADES ---------- -->
+    <section id="edades" class="section">
+      <div class="section-head">
+        <h2><span class="num">12</span> Pirámide de población</h2>
+        <p>Población por grupo de edad y sexo registrado al nacer. Total del país, 2022.</p>
+      </div>
+      <div class="card"><div class="card-head"><h3>Población por edad y sexo</h3>
+          <span class="hint">mujeres a la izquierda · varones a la derecha</span></div>
+        <div class="chart xxl"><canvas id="chPiramide"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ---------- 13 DEPARTAMENTOS ---------- -->
+    <section id="deptos" class="section">
+      <div class="section-head">
+        <h2><span class="num">13</span> Departamentos de Catamarca</h2>
+        <p>Población 2010 y 2022, variación absoluta y relativa.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h3>Población 2022</h3><span class="hint">habitantes</span></div>
+          <div class="chart tall"><canvas id="chDeptosPob"></canvas></div></div>
+        <div class="card"><div class="card-head"><h3>Variación 2010–2022</h3><span class="hint">%</span></div>
+          <div class="chart tall"><canvas id="chDeptosVar"></canvas></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Tabla de departamentos</h3></div>
+        <div class="table-wrap"><table class="data-table" id="tableDeptos"></table></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><strong>Fuente:</strong> INDEC, Censo Nacional de Población, Hogares y Viviendas 2022. Resultados definitivos
+        (<a href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">censo.gob.ar</a>).
+        Datos de censos históricos publicados por la DGEC de Entre Ríos.</p>
+      <p class="muted">Tablero de uso educativo. Los totales nacionales de cocina se obtienen sumando las provincias.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

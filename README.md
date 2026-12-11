@@ -1,61 +1,100 @@
 # analisiscenso
 
-Análisis de datos del censo.
+Análisis y visualización de los resultados definitivos del **Censo Nacional de
+Población, Hogares y Viviendas 2022** (INDEC), con foco en la provincia de
+Catamarca.
 
-Repositorio de trabajo para procesar, limpiar y analizar información censal
-(tablas, indicadores y visualizaciones).
+El repositorio contiene un tablero web interactivo (HTML + CSS + Chart.js) que
+recorre los principales indicadores del operativo: población, hogares,
+viviendas, servicios, educación, salud y distribución territorial.
 
 ## Estado
 
-- Repositorio inicializado.
-- Pendiente: incorporar los datos fuente y definir el alcance del análisis.
+- Tablero web terminado y verificado en `web/`.
+- Datos fuente copiados a `data/` y exportados a `web/assets/data.js` con un
+  script reproducible.
+- Pendiente: publicar el tablero en un servidor estático (GitHub Pages u otro).
 
 ## Estructura del proyecto
 
 ```
 analisiscenso/
 ├─ README.md
-├─ data/          # datos fuente (no versionar archivos pesados o sensibles)
-├─ scripts/       # scripts de procesamiento y análisis
-├─ notebooks/     # cuadernos de exploración
-├─ output/        # resultados, tablas y gráficos generados
-└─ docs/          # documentación y notas metodológicas
+├─ data/
+│  └─ datos_censo_2022.xlsx     # planilla fuente (INDEC, resultados definitivos)
+├─ scripts/
+│  └─ export_data.py            # exporta las hojas del Excel a web/assets/data.js
+└─ web/
+   ├─ index.html                # tablero (una sección por hoja del Excel)
+   └─ assets/
+      ├─ styles.css             # estilos, layout y mapa de calor
+      ├─ app.js                 # lógica de gráficos, tablas y navegación
+      ├─ data.js                # datos generados (no editar a mano)
+      └─ vendor/
+         └─ chart.umd.min.js    # Chart.js 4.4.1 (MIT), incluido para uso offline
 ```
 
-> Las carpetas se irán creando a medida que se agregue contenido.
+## Ver el tablero
 
-## Requisitos
-
-- Python 3.10+ (sugerido: 3.12 o superior)
-- Librerías habituales de análisis: `pandas`, `numpy`, `openpyxl`, `matplotlib`
-- Git
-
-Instalación sugerida:
+No requiere instalación ni conexión. Basta con abrir `web/index.html` en el
+navegador. Si se prefiere servirlo por HTTP:
 
 ```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-pip install pandas numpy openpyxl matplotlib
+python -m http.server 8000 --directory web
+# luego abrir http://localhost:8000
 ```
-
-## Uso
-
-1. Colocar los datos fuente en `data/`.
-2. Ejecutar los scripts de `scripts/` o los notebooks de `notebooks/`.
-3. Revisar los resultados en `output/`.
 
 ## Datos
 
-- No se versionan archivos de datos pesados ni información sensible.
-- Los datos crudos deben mantenerse fuera del control de versiones o en un
-  almacenamiento externo, dejando constancia de su origen en `docs/`.
+Única fuente: `data/datos_censo_2022.xlsx`, planilla de trabajo del curso
+(Clase 08) armada con datos del INDEC. Tiene 14 hojas:
+
+| Hoja | Contenido | Visualización usada |
+| --- | --- | --- |
+| Inicio | Índice y sugerencias de gráficos | — |
+| 1 Totales | Indicadores de Argentina y Catamarca | KPI animados, velocímetros, barras de progreso |
+| 2 Provincias | Población, crecimiento, superficie y densidad | Barras, burbujas, tabla |
+| 3 Cocina | Combustible usado para cocinar | Barras apiladas al 100 %, dona |
+| 4 Servicios | Cobertura de servicios por provincia | Mapa de calor |
+| 5 Catamarca vs pais | Brechas provincia–país | Radar, barras |
+| 6 Densidad e internet | Densidad vs. hogares conectados | Dispersión (ejes log) |
+| 7 Censos 1869-2022 | Serie histórica de población | Líneas, área, barras de variación |
+| 8 Mayores de 65 | Envejecimiento relativo | Dos líneas |
+| 9 Salud y sexo | Cobertura de salud y sexo registrado | Dona, área polar |
+| 10 Educacion | Máximo nivel alcanzado (acumulado) | Embudo |
+| 11 Nivel educativo | Completo vs. incompleto | Barras apiladas, tabla |
+| 12 Edades | Población por edad y sexo | Pirámide (barras horizontales) |
+| 13 Deptos Catamarca | Departamentos, 2010–2022 | Barras, tabla |
+
+Cada hoja indica en la fila 2 qué gráficos conviene usar; el tablero respeta
+esas recomendaciones.
+
+### Regenerar los datos
+
+Si se actualiza la planilla:
+
+```bash
+python scripts/export_data.py data/datos_censo_2022.xlsx
+```
+
+El script genera `web/assets/data.js` (`window.CENSO_DATA`) leyendo el Excel con
+`openpyxl`. No transcribe valores a mano.
+
+## Requisitos
+
+- Navegador moderno (Chrome, Edge, Firefox o Safari).
+- Python 3.10+ y `openpyxl` solo para regenerar los datos.
+
+```bash
+pip install openpyxl
+```
 
 ## Convenciones
 
-- Nombres de archivos en minúsculas y con guiones (`analisis-por-edad.py`).
-- Un script por tarea y salidas claramente identificadas en `output/`.
-- Documentar cada decisión metodológica relevante en `docs/`.
+- Nombres de archivos en minúsculas y con guiones.
+- `web/assets/data.js` es un archivo generado: no editarlo a mano.
+- Un script por tarea; documentar las decisiones metodológicas relevantes.
+- Los porcentajes se calculan sobre el total de hogares de cada hoja.
 
 ## Historial de cambios
 
@@ -63,6 +102,14 @@ pip install pandas numpy openpyxl matplotlib
 
 - Creación del README con descripción, estructura propuesta, requisitos y
   convenciones de trabajo.
+- Incorporación de la planilla fuente `data/datos_censo_2022.xlsx` y del script
+  `scripts/export_data.py`, que exporta las 14 hojas a `web/assets/data.js`.
+- Desarrollo del tablero en `web/`: 13 secciones con KPI, velocímetros, barras,
+  burbujas, mapa de calor, radar, dispersión, líneas, área, embudo, pirámide y
+  tablas; navegación lateral, diseño responsive y Chart.js local para uso
+  offline.
+- Verificación en navegador: 22 gráficos + embudo renderizados sin errores de
+  consola, sin desbordes horizontales entre 360 y 1920 px.
 
 ## Mantenimiento
 
