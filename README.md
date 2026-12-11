@@ -55,6 +55,11 @@ GitHub Pages sirve el contenido de `web/` mediante el workflow
 `.github/workflows/deploy-pages.yml`: cada push a `main` empaqueta esa carpeta
 y la despliega. No hace falta compilar nada.
 
+En Vercel, alcanza con importar el repositorio y dejar la configuración por
+defecto: `vercel.json` reescribe las rutas hacia `web/`. Alternativamente, se
+puede fijar **Root Directory = `web`** en la configuración del proyecto
+(en ese caso `vercel.json` no se usa).
+
 ## Datos
 
 Única fuente: `data/datos_censo_2022.xlsx`, planilla de trabajo del curso
