@@ -13,7 +13,9 @@ viviendas, servicios, educación, salud y distribución territorial.
 - Tablero web terminado y verificado en `web/`.
 - Datos fuente copiados a `data/` y exportados a `web/assets/data.js` con un
   script reproducible.
-- Pendiente: publicar el tablero en un servidor estático (GitHub Pages u otro).
+- Publicado en GitHub Pages:
+  <https://arielrleivag-bot.github.io/analisiscenso/> (se actualiza
+  automáticamente con cada push a `main`).
 
 ## Estructura del proyecto
 
@@ -24,6 +26,9 @@ analisiscenso/
 │  └─ datos_censo_2022.xlsx     # planilla fuente (INDEC, resultados definitivos)
 ├─ scripts/
 │  └─ export_data.py            # exporta las hojas del Excel a web/assets/data.js
+├─ .github/
+│  └─ workflows/
+│     └─ deploy-pages.yml        # publicación automática en GitHub Pages
 └─ web/
    ├─ index.html                # tablero (una sección por hoja del Excel)
    └─ assets/
@@ -43,6 +48,12 @@ navegador. Si se prefiere servirlo por HTTP:
 python -m http.server 8000 --directory web
 # luego abrir http://localhost:8000
 ```
+
+### Publicación
+
+GitHub Pages sirve el contenido de `web/` mediante el workflow
+`.github/workflows/deploy-pages.yml`: cada push a `main` empaqueta esa carpeta
+y la despliega. No hace falta compilar nada.
 
 ## Datos
 
@@ -110,6 +121,7 @@ pip install openpyxl
   offline.
 - Verificación en navegador: 22 gráficos + embudo renderizados sin errores de
   consola, sin desbordes horizontales entre 360 y 1920 px.
+- Publicación en GitHub Pages con despliegue automático desde `web/`.
 
 ## Mantenimiento
 
